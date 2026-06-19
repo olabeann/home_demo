@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>애매모홈 · 경매 낙찰 강좌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  :root{
+    --bg:#F3F5F7;
+    --card:#FFFFFF;
+    --ink:#1A2B36;
+    --ink-soft:#6B7A85;
+    --ink-mute:#97A4AC;
+    --line:#E6EAED;
+    --line-soft:#EFF2F4;
+    --red:#D9332A;
+    --red-dk:#B72519;
+    --sky:#AFD6E7;
+    --sky-deep:#7DB8D4;
+    --amber:#FF9F1C;
+    --ok:#1E8E5A;
+    --radius:14px;
+    --shadow-sm:0 2px 8px rgba(22,43,54,.06);
+    --shadow:0 8px 24px rgba(22,43,54,.10);
+    --shadow-lg:0 20px 50px rgba(22,43,54,.16);
+    --gnb-h:64px;
+    --font:'Pretendard','Noto Sans KR',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .display{font-family:'Black Han Sans',sans-serif;font-weight:400}
+  button{font-family:inherit;cursor:pointer;color:inherit}
+  a{color:inherit;text-decoration:none}
+  ul{margin:0;padding:0;list-style:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  .house svg{display:block}
+
+  /* ====================== GNB ====================== */
+  .gnb{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--line)}
+  .gnb-in{display:flex;align-items:center;gap:20px;height:var(--gnb-h)}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:18px;flex-shrink:0}
+  .brand small{display:block;font-size:10px;color:var(--ink-mute);font-weight:700;letter-spacing:.5px;margin-top:1px}
+  .gnb-menu{display:flex;gap:2px}
+  .gnb-menu button{background:none;border:0;padding:8px 13px;border-radius:8px;font-size:15px;font-weight:700;color:var(--ink-soft);transition:.15s}
+  .gnb-menu button:hover{color:var(--ink);background:var(--line-soft)}
+  .gnb-menu button.active{color:var(--red-dk)}
+  .search{flex:1;max-width:420px;margin:0 auto;position:relative}
+  .search input{width:100%;height:42px;border:1.5px solid var(--line);border-radius:21px;padding:0 44px 0 18px;font-size:14px;font-family:inherit;background:var(--bg)}
+  .search input:focus{outline:none;border-color:var(--red);background:#fff}
+  .search .mag{position:absolute;right:6px;top:5px;width:32px;height:32px;border:0;background:none;display:flex;align-items:center;justify-content:center;color:var(--ink-soft)}
+  .gnb-right{display:flex;align-items:center;gap:14px;flex-shrink:0}
+  .icon-btn{position:relative;border:0;background:none;font-size:20px;color:var(--ink-soft);width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+  .icon-btn:hover{background:var(--line-soft);color:var(--ink)}
+  .cart-count{position:absolute;top:2px;right:2px;background:var(--red);color:#fff;font-size:10px;font-weight:800;min-width:16px;height:16px;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+  .login-link{font-weight:700;font-size:14px;color:var(--ink-soft);background:none;border:0;padding:8px}
+  .login-link:hover{color:var(--ink)}
+  .signup-btn{background:var(--ink);color:#fff;border:0;padding:9px 18px;border-radius:9px;font-weight:800;font-size:14px;white-space:nowrap}
+  .signup-btn:hover{background:#0e1a22}
+  .user-chip{display:none;align-items:center;gap:8px;font-weight:800;font-size:14px}
+  .user-chip .out{border:0;background:none;color:var(--red);font-weight:700;font-size:13px;text-decoration:underline}
+
+  /* ====================== BANNER ====================== */
+  .banner{background:linear-gradient(180deg,var(--sky),#9CCBDF);position:relative;overflow:hidden}
+  .banner::after{content:"";position:absolute;inset:0;opacity:.4;mix-blend-mode:multiply;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E")}
+  .banner-in{position:relative;z-index:1;display:flex;align-items:center;gap:40px;padding:48px 0 52px}
+  .banner-copy{flex:1;min-width:0}
+  .eyebrow{font-weight:800;font-size:14px;color:var(--ink);margin-bottom:14px}
+  .eyebrow b{color:var(--red-dk)}
+  .pill{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:15px;padding:7px 16px;border-radius:8px 8px 8px 0;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+  .banner h1{font-size:clamp(36px,5.5vw,60px);line-height:1.04;margin:0;color:var(--ink)}
+  .banner p{margin:16px 0 24px;font-size:16px;color:#21333f;max-width:430px}
+  .banner-cta{display:flex;gap:10px;flex-wrap:wrap}
+  .btn-red{background:var(--red);color:#fff;border:0;padding:14px 26px;border-radius:11px;font-weight:800;font-size:15px;box-shadow:var(--shadow-sm);transition:.15s}
+  .btn-red:hover{background:var(--red-dk);transform:translateY(-1px)}
+  .btn-white{background:#fff;color:var(--ink);border:1px solid rgba(22,43,54,.12);padding:14px 24px;border-radius:11px;font-weight:800;font-size:15px;transition:.15s}
+  .btn-white:hover{transform:translateY(-1px)}
+  .banner-art{flex-shrink:0;filter:drop-shadow(0 16px 28px rgba(22,43,54,.25))}
+
+  /* ====================== MAIN ====================== */
+  main{padding:40px 0 0;min-height:50vh}
+  .view{display:none}
+  .view.show{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .pad-b{padding-bottom:80px}
+
+  .row-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+  .row-head h2{font-size:24px;margin:0;font-weight:900}
+  .row-head .count{color:var(--ink-soft);font-weight:700;font-size:15px;margin-left:8px}
+  .lead-txt{color:var(--ink-soft);margin:-8px 0 24px;font-size:15px}
+
+  .filterbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:#fff;color:var(--ink-soft);padding:8px 15px;border-radius:20px;font-weight:700;font-size:14px;transition:.15s}
+  .chip:hover{border-color:var(--ink-soft)}
+  .chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .sort{margin-left:auto}
+  .sort select{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;font-weight:700;font-size:14px;font-family:inherit;color:var(--ink)}
+
+  /* course grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:24px}
+  .course-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:.18s;display:flex;flex-direction:column}
+  .course-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:transparent}
+  .thumb{aspect-ratio:16/10;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .thumb .lbl{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-weight:800;font-size:11px;padding:4px 9px;border-radius:6px;z-index:2}
+  .thumb .own{position:absolute;top:10px;right:10px;background:var(--ok);color:#fff;font-weight:800;font-size:11px;padding:4px 9px;border-radius:6px;z-index:2;display:none}
+  .c-body{padding:15px 16px 17px;display:flex;flex-direction:column;flex:1}
+  .c-tags{display:flex;gap:5px;margin-bottom:8px;flex-wrap:wrap}
+  .c-tags span{font-size:11px;font-weight:700;color:var(--ink-soft);background:var(--line-soft);padding:3px 8px;border-radius:5px}
+  .c-title{font-size:16px;font-weight:800;line-height:1.35;margin:0 0 7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:43px}
+  .c-inst{font-size:13px;color:var(--ink-soft);margin-bottom:8px}
+  .c-rate{display:flex;align-items:center;gap:4px;font-size:13px;margin-bottom:12px}
+  .c-rate .stars{color:var(--amber);letter-spacing:-1px}
+  .c-rate b{font-weight:800}
+  .c-rate span{color:var(--ink-mute)}
+  .c-price{margin-top:auto}
+  .c-price .disc{color:var(--red);font-weight:900;font-size:14px;margin-right:6px}
+  .c-price .final{font-weight:900;font-size:19px}
+  .c-price .orig{color:var(--ink-mute);text-decoration:line-through;font-size:13px;margin-left:6px;font-weight:600}
+
+  /* ====================== DETAIL ====================== */
+  .detail-hero{background:#fff;border-bottom:1px solid var(--line);margin:-40px 0 0;padding:34px 0}
+  .detail-hero-in{display:grid;grid-template-columns:1.55fr 1fr;gap:36px;align-items:start}
+  .back-link{background:none;border:0;color:var(--ink-soft);font-weight:700;font-size:14px;margin-bottom:16px;padding:0}
+  .back-link:hover{color:var(--ink)}
+  .d-tags{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+  .d-tags span{font-size:12px;font-weight:700;color:var(--red-dk);background:#fbe9e7;padding:4px 10px;border-radius:6px}
+  .detail-hero h1{font-size:30px;margin:0 0 12px;line-height:1.25;font-weight:900}
+  .d-lead{color:var(--ink-soft);font-size:16px;margin:0 0 16px;line-height:1.6}
+  .d-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--ink-soft)}
+  .d-meta .stars{color:var(--amber)}
+  .d-meta b{color:var(--ink);font-weight:800}
+  .d-visual{aspect-ratio:16/9;border-radius:12px;overflow:hidden;margin-top:20px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+
+  .buycard{position:sticky;top:calc(var(--gnb-h) + 20px);background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+  .bc-vis{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center}
+  .bc-body{padding:22px}
+  .bc-price{margin-bottom:6px}
+  .bc-price .disc{color:var(--red);font-weight:900;font-size:20px;margin-right:8px}
+  .bc-price .final{font-weight:900;font-size:28px}
+  .bc-price .orig{display:block;color:var(--ink-mute);text-decoration:line-through;font-size:15px;margin-top:2px}
+  .bc-actions{display:flex;flex-direction:column;gap:9px;margin:18px 0}
+  .bc-actions .btn-red{width:100%}
+  .bc-cart{width:100%;background:#fff;color:var(--ink);border:1.5px solid var(--line);padding:13px;border-radius:11px;font-weight:800;font-size:15px}
+  .bc-cart:hover{border-color:var(--ink)}
+  .bc-owned{display:none;text-align:center;background:#eaf6ef;color:var(--ok);font-weight:800;padding:13px;border-radius:11px;margin:18px 0}
+  .bc-incl{border-top:1px solid var(--line);padding-top:16px}
+  .bc-incl li{display:flex;gap:9px;font-size:14px;color:#33444f;padding:5px 0}
+  .bc-incl li::before{content:"✓";color:var(--ok);font-weight:900}
+
+  .detail-body{padding:32px 0 80px}
+  .d-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:24px;position:sticky;top:var(--gnb-h);background:var(--bg);z-index:20;overflow-x:auto}
+  .d-tabs button{background:none;border:0;padding:14px 18px;font-weight:800;font-size:15px;color:var(--ink-soft);border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+  .d-tabs button.active{color:var(--ink);border-color:var(--red)}
+  .d-section{max-width:760px;scroll-margin-top:130px;margin-bottom:38px}
+  .d-section h3{font-size:20px;margin:0 0 14px;font-weight:900;display:flex;align-items:center;gap:9px}
+  .d-section h3 .dot{width:11px;height:11px;background:var(--red);border-radius:50% 50% 50% 0;transform:rotate(45deg)}
+  .d-section p{color:#33444f;font-size:15px;line-height:1.7;margin:0}
+  .curr{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .curr li{display:flex;gap:14px;padding:15px 18px;border-bottom:1px solid var(--line-soft);font-size:15px;align-items:center}
+  .curr li:last-child{border-bottom:0}
+  .curr li .wk{font-weight:900;color:var(--red-dk);flex-shrink:0;width:54px}
+  .mat-list li{display:flex;gap:10px;align-items:center;padding:11px 16px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;font-size:15px;font-weight:600;background:#fff}
+  .mat-list li .mi{width:30px;height:30px;border-radius:8px;background:#eaf2f7;color:#2c6e92;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .mat-list li .lock{margin-left:auto;color:var(--ink-mute);font-size:13px;font-weight:700}
+
+  /* ====================== MYPAGE ====================== */
+  .my-empty{text-align:center;padding:70px 20px;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+  .my-empty h3{margin:16px 0 6px;font-size:20px}
+  .my-empty p{color:var(--ink-soft);margin:0 0 22px}
+  .my-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+  .my-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .mc-thumb{aspect-ratio:16/8;display:flex;align-items:center;justify-content:center;position:relative}
+  .mc-thumb .st{position:absolute;top:10px;left:10px;background:var(--ok);color:#fff;font-weight:800;font-size:11px;padding:4px 9px;border-radius:6px}
+  .mc-body{padding:18px}
+  .mc-body h3{margin:0 0 10px;font-size:17px;font-weight:800}
+  .prog{height:7px;background:var(--line-soft);border-radius:4px;overflow:hidden;margin-bottom:6px}
+  .prog i{display:block;height:100%;background:var(--red);border-radius:4px}
+  .prog-txt{font-size:12px;color:var(--ink-soft);font-weight:700;margin-bottom:16px}
+  .mc-res{border-top:1px solid var(--line-soft);padding-top:14px}
+  .mc-res h5{margin:0 0 9px;font-size:12px;color:var(--ink-mute);letter-spacing:.5px;text-transform:uppercase;font-weight:800}
+  .res{display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;margin-bottom:7px;font-size:13px;font-weight:700;transition:.15s}
+  .res:hover{border-color:var(--ink);background:#fafcfb}
+  .res .ic{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px}
+  .res .dl{margin-left:auto;color:var(--red-dk);font-weight:800;font-size:12px}
+  .ic-doc{background:#eaf2f7}.ic-kakao{background:#ffe600}.ic-link{background:#eef0ea}
+
+  /* ====================== FAQ ====================== */
+  .faq-list{max-width:780px}
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:11px;overflow:hidden}
+  .faq-q{width:100%;text-align:left;background:none;border:0;padding:19px 22px;font-weight:800;font-size:16px;display:flex;justify-content:space-between;gap:14px;align-items:center}
+  .faq-q .qmark{color:var(--red);font-weight:900;margin-right:4px}
+  .faq-q .pm{font-family:'Black Han Sans';color:var(--ink-soft);font-size:20px;transition:.2s;flex-shrink:0}
+  .faq-item.open .pm{transform:rotate(45deg);color:var(--red)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease}
+  .faq-a p{margin:0;padding:0 22px 22px;color:#33444f;font-size:15px;line-height:1.7}
+
+  /* ====================== MODALS ====================== */
+  .modal-bg{position:fixed;inset:0;background:rgba(22,43,54,.5);backdrop-filter:blur(3px);z-index:100;display:none;align-items:center;justify-content:center;padding:24px}
+  .modal-bg.show{display:flex;animation:fade .2s}
+  .modal{background:#fff;border-radius:18px;width:100%;max-width:420px;box-shadow:var(--shadow-lg);overflow:hidden;animation:pop .26s cubic-bezier(.2,.9,.3,1.2)}
+  @keyframes pop{from{transform:scale(.95);opacity:0}to{transform:scale(1);opacity:1}}
+  .modal-head{padding:24px 26px 0;display:flex;justify-content:space-between;align-items:flex-start}
+  .modal-head h3{margin:8px 0 4px;font-size:22px;font-weight:900}
+  .modal-head p{margin:0;color:var(--ink-soft);font-size:14px}
+  .modal-x{border:0;background:none;font-size:25px;color:var(--ink-soft);line-height:1;padding:0}
+  .modal-body{padding:20px 26px 26px}
+  .tabs{display:flex;background:var(--line-soft);border-radius:10px;padding:4px;margin-bottom:18px}
+  .tabs button{flex:1;border:0;background:none;padding:9px;border-radius:7px;font-weight:800;font-size:14px;color:var(--ink-soft)}
+  .tabs button.active{background:#fff;color:var(--ink);box-shadow:var(--shadow-sm)}
+  .field{margin-bottom:13px}
+  .field label{display:block;font-weight:800;font-size:13px;margin-bottom:6px}
+  .field input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;font-family:inherit}
+  .field input:focus{outline:none;border-color:var(--red)}
+  .modal .btn-red{width:100%;margin-top:6px}
+  .signup-only{display:none}
+  .pay-sum{background:var(--bg);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+  .pay-sum .row{display:flex;justify-content:space-between;font-size:14px;padding:5px 0}
+  .pay-sum .tot{border-top:1px solid var(--line);margin-top:8px;padding-top:12px;font-weight:900;font-size:16px}
+  .pay-sum .tot .p{color:var(--red-dk);font-size:20px;font-weight:900}
+  .pay-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+  .pay-methods button{border:1.5px solid var(--line);background:#fff;padding:12px 6px;border-radius:10px;font-weight:800;font-size:13px}
+  .pay-methods button.active{border-color:var(--ink)}
+  .pay-done{text-align:center;padding:14px 0}
+  .pay-done .check{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 16px}
+  .pay-done h3{margin:0 0 6px;font-size:21px;font-weight:900}
+  .pay-done p{color:var(--ink-soft);margin:0 0 20px}
+
+  /* footer */
+  footer{background:var(--ink);color:#aebcc4;padding:42px 0}
+  .foot-in{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+  .foot-brand{color:#fff;font-weight:900;display:flex;align-items:center;gap:10px}
+  .foot-brand small{display:block;color:#7d8e98;font-size:11px;font-weight:600;margin-top:2px}
+  .foot-cols{display:flex;gap:48px;flex-wrap:wrap}
+  .foot-col h5{color:#fff;font-size:13px;margin:0 0 12px;font-weight:800}
+  .foot-col a{display:block;font-size:13px;padding:4px 0;color:#aebcc4}
+  .foot-col a:hover{color:#fff}
+  .foot-bottom{border-top:1px solid #2b3a44;margin-top:28px;padding-top:18px;font-size:12px;color:#7d8e98}
+
+  /* toast */
+  .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:13px 24px;border-radius:11px;font-weight:700;box-shadow:var(--shadow-lg);z-index:200;opacity:0;pointer-events:none;transition:.25s}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media(max-width:980px){
+    .detail-hero-in{grid-template-columns:1fr}
+    .buycard{position:static;order:-1;margin-bottom:20px}
+    .banner-art{display:none}
+  }
+  @media(max-width:760px){
+    .gnb-menu,.search{display:none}
+    .banner p{max-width:none}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============ GNB ============ -->
+<header class="gnb">
+  <div class="wrap gnb-in">
+    <a class="brand" href="#" onclick="show('list');return false;">
+      <span class="house" id="logo-gnb"></span>
+      <span>애매모홈<small>경매 낙찰 강좌</small></span>
+    </a>
+    <nav class="gnb-menu">
+      <button data-nav="list" class="active" onclick="show('list')">강의</button>
+      <button data-nav="mypage" onclick="show('mypage')">내 학습</button>
+      <button data-nav="faq" onclick="show('faq')">FAQ</button>
+    </nav>
+    <div class="search">
+      <input type="text" placeholder="배우고 싶은 강의를 검색해 보세요" onkeydown="if(event.key==='Enter')toast('검색 결과 페이지로 이동합니다 (예시)')" />
+      <button class="mag" aria-label="검색">🔍</button>
+    </div>
+    <div class="gnb-right">
+      <button class="icon-btn" onclick="show('mypage')" aria-label="장바구니">🛒<span class="cart-count" id="cartCount" style="display:none">0</span></button>
+      <button class="login-link" id="loginLink" onclick="openAuth('login')">로그인</button>
+      <button class="signup-btn" id="signupBtn" onclick="openAuth('signup')">회원가입</button>
+      <div class="user-chip" id="userChip">
+        <span class="house" id="logo-mini"></span>
+        <span id="userName"></span> 님
+        <button class="out" onclick="logout()">로그아웃</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ BANNER ============ -->
+<section class="banner">
+  <div class="wrap banner-in">
+    <div class="banner-copy">
+      <div class="eyebrow">이원일 선생님 <b>X</b> 애매모홈</div>
+      <div class="pill">월급쟁이도 한 달 만에 낙찰받는</div>
+      <h1 class="display">경매 낙찰 강좌</h1>
+      <p>입찰표 작성부터 권리분석, 명도까지. 실전에서 바로 쓰는 낙찰 노하우를 4주 안에 끝냅니다.</p>
+      <div class="banner-cta">
+        <button class="btn-red" onclick="show('list')">강의 둘러보기</button>
+        <button class="btn-white" onclick="show('faq')">자주 묻는 질문</button>
+      </div>
+    </div>
+    <div class="banner-art house" id="banner-house"></div>
+  </div>
+</section>
+
+<!-- ============ MAIN ============ -->
+<main>
+
+  <!-- VIEW: 강의 목록 -->
+  <section id="view-list" class="view show pad-b">
+    <div class="wrap">
+      <div class="row-head"><h2>전체 강의 <span class="count" id="courseCount"></span></h2></div>
+      <div class="filterbar">
+        <div class="chips" id="chips">
+          <button class="chip active" data-cat="all" onclick="filterCat('all',this)">전체</button>
+          <button class="chip" data-cat="입문" onclick="filterCat('입문',this)">입문</button>
+          <button class="chip" data-cat="심화" onclick="filterCat('심화',this)">심화</button>
+          <button class="chip" data-cat="현장" onclick="filterCat('현장',this)">현장 실무</button>
+        </div>
+        <div class="sort">
+          <select onchange="sortCourses(this.value)">
+            <option value="reco">추천순</option>
+            <option value="low">낮은 가격순</option>
+            <option value="high">높은 가격순</option>
+            <option value="rate">평점순</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid" id="courseGrid"></div>
+    </div>
+  </section>
+
+  <!-- VIEW: 강의 상세 -->
+  <section id="view-detail" class="view"></section>
+
+  <!-- VIEW: 내 학습 -->
+  <section id="view-mypage" class="view pad-b">
+    <div class="wrap">
+      <div class="row-head"><h2>내 학습</h2></div>
+      <p class="lead-txt">구매한 강의의 안내·자료·단톡방 링크를 한 곳에서 확인하세요. 구매하지 않은 강의의 자료는 열람할 수 없습니다.</p>
+      <div id="myContent"></div>
+    </div>
+  </section>
+
+  <!-- VIEW: FAQ -->
+  <section id="view-faq" class="view pad-b">
+    <div class="wrap">
+      <div class="row-head"><h2>자주 묻는 질문</h2></div>
+      <p class="lead-txt">결제·수강·환불에 대해 가장 많이 묻는 내용을 모았습니다.</p>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <span class="house" id="logo-foot"></span>
+        <span>애매모홈<small>이원일 선생님 X 애매모홈</small></span>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col"><h5>강의</h5>
+          <a href="#" onclick="show('list');return false;">전체 강의</a>
+          <a href="#" onclick="filterCat('입문',document.querySelector('[data-cat=입문]'));show('list');return false;">입문 과정</a>
+          <a href="#" onclick="filterCat('심화',document.querySelector('[data-cat=심화]'));show('list');return false;">심화 과정</a>
+        </div>
+        <div class="foot-col"><h5>내 정보</h5>
+          <a href="#" onclick="show('mypage');return false;">내 학습</a>
+          <a href="#" onclick="openAuth('login');return false;">로그인</a>
+        </div>
+        <div class="foot-col"><h5>고객지원</h5>
+          <a href="#" onclick="show('faq');return false;">FAQ</a>
+          <a href="#" onclick="toast('문의 페이지로 이동합니다 (예시)');return false;">1:1 문의</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">애매모홈(MMOH) · 경매 낙찰 강좌 · 본 페이지는 외주/검수용 시안입니다.</div>
+  </div>
+</footer>
+
+<!-- ============ AUTH MODAL ============ -->
+<div class="modal-bg" id="authModal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div>
+        <span class="house" id="logo-auth"></span>
+        <h3 id="authTitle">로그인</h3>
+        <p id="authDesc">애매모홈 계정으로 강의를 수강하세요.</p>
+      </div>
+      <button class="modal-x" onclick="closeAuth()" aria-label="닫기">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="tabs">
+        <button id="tab-login" class="active" onclick="switchAuth('login')">로그인</button>
+        <button id="tab-signup" onclick="switchAuth('signup')">회원가입</button>
+      </div>
+      <div class="field signup-only"><label>이름</label><input id="f-name" type="text" placeholder="홍길동" /></div>
+      <div class="field"><label>이메일</label><input id="f-email" type="email" placeholder="you@email.com" /></div>
+      <div class="field"><label>비밀번호</label><input id="f-pw" type="password" placeholder="••••••••" /></div>
+      <div class="field signup-only"><label>휴대폰 번호</label><input id="f-phone" type="tel" placeholder="010-0000-0000" /></div>
+      <button class="btn-red" id="authSubmit" onclick="submitAuth()">로그인</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PAYMENT MODAL ============ -->
+<div class="modal-bg" id="payModal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div><h3 id="payTitle">결제하기</h3><p>안전한 결제 후 수강 권한이 자동으로 부여됩니다.</p></div>
+      <button class="modal-x" onclick="closePay()" aria-label="닫기">&times;</button>
+    </div>
+    <div class="modal-body" id="payBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------------- house logo ---------------- */
+function houseSVG(size,opts){
+  opts=opts||{};const ink=opts.ink||'#1A2B36',roof=opts.roof||'#D9332A',s=size;
+  return `<svg width="${s}" height="${s*1.05}" viewBox="0 0 100 105" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="50,4 92,40 8,40" fill="${roof}"/>
+    <rect x="16" y="40" width="68" height="58" fill="none" stroke="${ink}" stroke-width="6"/>
+    ${opts.text===false?'':`<text x="50" y="64" text-anchor="middle" font-family="'Black Han Sans',sans-serif" font-size="22" fill="${ink}">MM</text><text x="50" y="88" text-anchor="middle" font-family="'Black Han Sans',sans-serif" font-size="22" fill="${ink}">OH</text>`}
+  </svg>`;
+}
+document.getElementById('logo-gnb').innerHTML=houseSVG(32);
+document.getElementById('logo-mini').innerHTML=houseSVG(22,{text:false});
+document.getElementById('logo-foot').innerHTML=houseSVG(34,{ink:'#fff'});
+document.getElementById('logo-auth').innerHTML=houseSVG(38);
+document.getElementById('banner-house').innerHTML=houseSVG(210);
+
+/* ---------------- data ---------------- */
+const won=n=>'₩'+n.toLocaleString('ko-KR');
+const stars=r=>'★★★★★'.slice(0,Math.round(r))+'☆☆☆☆☆'.slice(0,5-Math.round(r));
+function vis(c,sz){return `<div style="position:absolute;inset:0;background:${c.grad}"></div><div style="position:relative">${houseSVG(sz||90,{ink:c.deep,roof:'#D9332A',text:false})}</div>`;}
+
+const courses=[
+  {id:'basic',cat:'입문',title:'경매 낙찰 기초반 · 4주 완성',tag:'BEST',inst:'이원일',rate:4.9,reviews:312,
+   price:290000,orig:390000,grad:'linear-gradient(135deg,#AFD6E7,#7DB8D4)',deep:'#1c3a4a',
+   lead:'경매가 처음인 직장인을 위한 입문 과정. 용어 정리부터 모의 입찰까지, 한 달이면 혼자 입찰표를 쓸 수 있습니다.',
+   tags:['입문','입찰 실습','직장인 추천'],
+   intro:'복잡한 경매 절차를 직장인의 눈높이에 맞춰 풀었습니다. 매주 한 단계씩 따라오면 4주 차에는 실제 물건으로 모의 입찰까지 마치게 됩니다. 어려운 법률 용어 대신 사례 중심으로 설명합니다.',
+   schedule:['경매 절차와 권리의 이해','물건 검색과 시세 분석','입찰표 작성 실습','모의 입찰 & 라이브 Q&A'],
+   materials:['주차별 강의 노트(PDF)','입찰표 작성 템플릿','물건 분석 체크리스트'],
+   method:'매주 1회 온라인 라이브(90분) + 다시보기 제공. 라이브 불참 시 녹화본으로 수강할 수 있습니다.',
+   notes:'다시보기는 수강 시작일로부터 6개월간 제공됩니다. 1:1 질문은 전용 단톡방에서 받습니다.'},
+  {id:'right',cat:'심화',title:'권리분석 실전반 · 위험물건 거르기',tag:'심화',inst:'이원일',rate:4.8,reviews:178,
+   price:390000,orig:450000,grad:'linear-gradient(135deg,#F3C7C2,#D9332A)',deep:'#7a1812',
+   lead:'기초를 마친 분들을 위한 심화 과정. 등기부와 매각물건명세서를 직접 읽고 위험 물건을 걸러내는 눈을 기릅니다.',
+   tags:['심화','권리분석','사례 스터디'],
+   intro:'낙찰의 성패는 권리분석에서 갈립니다. 등기부등본과 매각물건명세서를 한 줄씩 같이 읽으며, 인수되는 권리와 소멸되는 권리를 정확히 구분하는 훈련을 합니다.',
+   schedule:['등기부등본 정밀 분석','말소기준권리와 인수/소멸','대항력·우선변제 임차인','위험 물건 사례 스터디'],
+   materials:['권리분석 워크북(PDF)','사례 50선 자료집','말소기준권리 판별 시트'],
+   method:'매주 1회 온라인 라이브(120분), 실제 사건 기반 분석 실습이 포함됩니다.',
+   notes:'기초반 수강 또는 동등한 사전 지식을 권장합니다. 실습용 사건 자료가 매주 배포됩니다.'},
+  {id:'field',cat:'현장',title:'현장 임장 마스터 · 발품 전략',tag:'현장',inst:'이원일',rate:4.9,reviews:96,
+   price:450000,orig:520000,grad:'linear-gradient(135deg,#CFE3D2,#5B9E72)',deep:'#1f4530',
+   lead:'서류만으로 알 수 없는 현장의 진실. 임장 동선 설계부터 명도 협상까지, 발로 뛰는 노하우를 담았습니다.',
+   tags:['현장','임장','명도 협상'],
+   intro:'좋은 물건은 현장에서 확인됩니다. 임장 동선을 효율적으로 짜는 법, 현장에서 반드시 봐야 할 체크포인트, 그리고 낙찰 후 명도 협상까지 실전 시나리오로 연습합니다.',
+   schedule:['임장 준비와 동선 설계','현장 체크포인트','명도 시나리오 작성','협상 롤플레잉 + 현장 동행'],
+   materials:['임장 체크리스트(PDF)','명도 합의서 양식','현장 사진 기록 템플릿'],
+   method:'온라인 라이브 3회 + 오프라인 현장 동행 1회(서울/수도권).',
+   notes:'오프라인 일정은 신청 후 개별 안내됩니다. 현장 동행 교통비는 본인 부담입니다.'},
+  {id:'tax',cat:'심화',title:'낙찰 후 세금·수익률 설계',tag:'NEW',inst:'이원일',rate:4.7,reviews:54,
+   price:340000,orig:340000,grad:'linear-gradient(135deg,#E8DCC0,#C9A24B)',deep:'#5a4513',
+   lead:'낙찰이 끝이 아닙니다. 취득세부터 양도세, 보유 전략까지 수익을 지키는 출구 설계를 배웁니다.',
+   tags:['심화','세금','수익률'],
+   intro:'세금을 모르면 수익이 줄어듭니다. 취득 단계의 세금 계산부터 보유·매도 시점의 절세 전략까지, 숫자로 수익률을 설계하는 법을 다룹니다.',
+   schedule:['취득세·등기 비용 계산','보유세와 임대 수익','양도세 시뮬레이션','수익률 종합 설계'],
+   materials:['세금 계산 시트(Excel)','수익률 시뮬레이터','절세 체크리스트'],
+   method:'매주 1회 온라인 라이브(90분) + 다시보기 제공.',
+   notes:'세무 상담을 대체하지 않으며 교육 목적의 일반 정보를 제공합니다.'},
+];
+
+const faqs=[
+  {q:'강의는 어떻게 진행되나요?',a:'모든 강의는 온라인 라이브로 진행되며, 라이브에 참석하지 못해도 다시보기 영상으로 수강할 수 있습니다. 현장 임장 마스터 과정은 오프라인 동행 일정이 1회 포함됩니다.'},
+  {q:'결제 후 바로 수강할 수 있나요?',a:'네. 결제가 완료되면 해당 강의의 수강 권한이 자동으로 부여되고, 내 학습 페이지에서 즉시 강의 안내와 자료를 확인할 수 있습니다.'},
+  {q:'강의 자료는 어디서 받나요?',a:'내 학습 페이지의 강의 카드에서 다운로드할 수 있습니다. 구매하지 않은 강의의 자료는 열람·다운로드가 제한됩니다.'},
+  {q:'단톡방은 어떻게 참여하나요?',a:'결제 완료 후 내 학습 페이지에 단톡방 초대 링크가 활성화됩니다. 링크를 눌러 바로 입장하시면 됩니다.'},
+  {q:'환불이 가능한가요?',a:'첫 강의 시작 전까지는 전액 환불됩니다. 이후에는 진행된 회차를 제외하고 잔여 회차에 한해 환불 규정에 따라 처리됩니다.'},
+  {q:'사전 지식이 없어도 들을 수 있나요?',a:'경매 낙찰 기초반은 입문자를 기준으로 설계되어 있어 사전 지식이 없어도 충분히 따라올 수 있습니다. 심화 과정은 기초반 수강을 권장합니다.'},
+];
+
+let state={user:null,purchased:new Set(),cart:new Set(),authMode:'login',pending:null,filter:'all',sort:'reco'};
+
+/* ---------------- grid ---------------- */
+function discRate(c){return c.orig>c.price?Math.round((1-c.price/c.orig)*100):0;}
+function visibleCourses(){
+  let list=courses.filter(c=>state.filter==='all'||c.cat===state.filter);
+  const s=state.sort;
+  if(s==='low')list=[...list].sort((a,b)=>a.price-b.price);
+  if(s==='high')list=[...list].sort((a,b)=>b.price-a.price);
+  if(s==='rate')list=[...list].sort((a,b)=>b.rate-a.rate);
+  return list;
+}
+function renderGrid(){
+  const list=visibleCourses();
+  document.getElementById('courseCount').textContent=list.length+'개';
+  document.getElementById('courseGrid').innerHTML=list.map(c=>{
+    const d=discRate(c);
+    return `<article class="course-card" onclick="openDetail('${c.id}')">
+      <div class="thumb"><span class="lbl">${c.tag}</span><span class="own" data-own="${c.id}">수강 중</span>${vis(c,90)}</div>
+      <div class="c-body">
+        <div class="c-tags">${c.tags.slice(0,2).map(t=>`<span>${t}</span>`).join('')}</div>
+        <h3 class="c-title">${c.title}</h3>
+        <div class="c-inst">${c.inst} 선생님</div>
+        <div class="c-rate"><span class="stars">${stars(c.rate)}</span><b>${c.rate}</b><span>(${c.reviews})</span></div>
+        <div class="c-price">${d?`<span class="disc">${d}%</span>`:''}<span class="final">${won(c.price)}</span>${d?`<span class="orig">${won(c.orig)}</span>`:''}</div>
+      </div>
+    </article>`;}).join('');
+  refreshOwned();
+}
+function filterCat(cat,el){state.filter=cat;document.querySelectorAll('#chips .chip').forEach(c=>c.classList.remove('active'));if(el)el.classList.add('active');renderGrid();}
+function sortCourses(v){state.sort=v;renderGrid();}
+
+/* ---------------- detail ---------------- */
+let activeDetail=null;
+function openDetail(id){
+  const c=courses.find(x=>x.id===id);activeDetail=id;
+  const owned=state.purchased.has(id),d=discRate(c);
+  document.getElementById('view-detail').innerHTML=`
+    <div class="detail-hero"><div class="wrap detail-hero-in">
+      <div>
+        <button class="back-link" onclick="show('list')">← 전체 강의</button>
+        <div class="d-tags">${c.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+        <h1>${c.title}</h1>
+        <p class="d-lead">${c.lead}</p>
+        <div class="d-meta">
+          <span><span class="stars">${stars(c.rate)}</span> <b>${c.rate}</b> (${c.reviews}개 수강평)</span>
+          <span>·</span><span>강사 <b>${c.inst} 선생님</b></span>
+          <span>·</span><span>4주 과정</span>
+        </div>
+        <div class="d-visual" style="background:${c.grad}">${houseSVG(120,{ink:c.deep,text:false})}</div>
+      </div>
+      <aside>
+        <div class="buycard">
+          <div class="bc-vis" style="background:${c.grad}">${houseSVG(72,{ink:c.deep,text:false})}</div>
+          <div class="bc-body">
+            <div class="bc-price">${d?`<span class="disc">${d}%</span>`:''}<span class="final">${won(c.price)}</span>${d?`<span class="orig">정가 ${won(c.orig)}</span>`:''}</div>
+            <div class="bc-actions" data-actions="${id}" style="${owned?'display:none':''}">
+              <button class="btn-red" onclick="startPurchase('${id}')">수강신청</button>
+              <button class="bc-cart" onclick="addCart('${id}')">장바구니 담기</button>
+            </div>
+            <div class="bc-owned" data-owned="${id}" style="display:${owned?'block':'none'}">✓ 수강 중 · 내 학습에서 확인</div>
+            <ul class="bc-incl">
+              <li>온라인 라이브 4주 + 다시보기 6개월</li>
+              <li>강의 자료 PDF 제공</li>
+              <li>수강생 전용 단톡방 초대</li>
+              <li>라이브 1:1 질의응답</li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </div></div>
+
+    <div class="detail-body"><div class="wrap">
+      <div class="d-tabs">
+        <button class="active" onclick="goTab(this,'sec-intro')">강의 소개</button>
+        <button onclick="goTab(this,'sec-curr')">커리큘럼</button>
+        <button onclick="goTab(this,'sec-mat')">제공 자료</button>
+        <button onclick="goTab(this,'sec-note')">참고사항</button>
+      </div>
+      <div class="d-section" id="sec-intro"><h3><span class="dot"></span>강의 소개</h3><p>${c.intro}</p></div>
+      <div class="d-section" id="sec-curr"><h3><span class="dot"></span>강의 일정 · 커리큘럼</h3>
+        <ul class="curr">${c.schedule.map((s,i)=>`<li><span class="wk">${i+1}주차</span><span>${s}</span></li>`).join('')}</ul></div>
+      <div class="d-section" id="sec-mat"><h3><span class="dot"></span>제공 자료</h3>
+        <ul class="mat-list">${c.materials.map(m=>`<li><span class="mi">📄</span><span>${m}</span><span class="lock">${owned?'':'🔒 수강 후 제공'}</span></li>`).join('')}</ul></div>
+      <div class="d-section" id="sec-note"><h3><span class="dot"></span>참고사항</h3><p>${c.notes}</p></div>
+    </div></div>`;
+  show('detail');window.scrollTo({top:0,behavior:'smooth'});
+}
+function goTab(btn,id){document.querySelectorAll('.d-tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+
+/* ---------------- mypage ---------------- */
+function renderMy(){
+  const box=document.getElementById('myContent');
+  if(!state.user){box.innerHTML=`<div class="my-empty">${houseSVG(60,{text:false})}<h3>로그인이 필요합니다</h3><p>로그인 후 내가 구매한 강의를 확인할 수 있습니다.</p><button class="btn-red" onclick="openAuth('login')">로그인 / 회원가입</button></div>`;return;}
+  const owned=courses.filter(c=>state.purchased.has(c.id));
+  if(!owned.length){box.innerHTML=`<div class="my-empty">${houseSVG(60,{text:false})}<h3>아직 수강 중인 강의가 없습니다</h3><p>전체 강의에서 원하는 과정을 신청해 보세요.</p><button class="btn-red" onclick="show('list')">강의 둘러보기</button></div>`;return;}
+  box.innerHTML=`<div class="my-grid">${owned.map((c,idx)=>{const prog=[20,55,80,10][idx%4];return `
+    <div class="my-card">
+      <div class="mc-thumb" style="background:${c.grad}"><span class="st">수강 중</span>${houseSVG(52,{ink:c.deep,text:false})}</div>
+      <div class="mc-body">
+        <h3>${c.title}</h3>
+        <div class="prog"><i style="width:${prog}%"></i></div>
+        <div class="prog-txt">진도율 ${prog}%</div>
+        <div class="mc-res">
+          <h5>강의 자료</h5>
+          ${c.materials.map(m=>`<a class="res" href="#" onclick="dl('${m}');return false;"><span class="ic ic-doc">📄</span><span>${m}</span><span class="dl">다운로드</span></a>`).join('')}
+          <h5 style="margin-top:12px">바로가기</h5>
+          <a class="res" href="#" onclick="toast('단톡방으로 이동합니다 (예시)');return false;"><span class="ic ic-kakao">💬</span><span>수강생 단톡방</span><span class="dl">열기</span></a>
+          <a class="res" href="#" onclick="toast('참고 링크로 이동합니다 (예시)');return false;"><span class="ic ic-link">🔗</span><span>참고 링크 · 추천 사이트</span><span class="dl">열기</span></a>
+          <a class="res" href="#" onclick="openDetail('${c.id}')"><span class="ic ic-link">📘</span><span>강의 상세 다시 보기</span><span class="dl">열기</span></a>
+        </div>
+      </div>
+    </div>`;}).join('')}</div>`;
+}
+
+/* ---------------- faq ---------------- */
+function renderFaq(){document.getElementById('faqList').innerHTML=faqs.map((f,i)=>`<div class="faq-item"><button class="faq-q" onclick="toggleFaq(${i})"><span><span class="qmark">Q.</span>${f.q}</span><span class="pm">+</span></button><div class="faq-a" id="faq-a-${i}"><p>${f.a}</p></div></div>`).join('');}
+function toggleFaq(i){const item=document.querySelectorAll('.faq-item')[i],a=document.getElementById('faq-a-'+i);const open=item.classList.toggle('open');a.style.maxHeight=open?a.scrollHeight+'px':'0';}
+
+/* ---------------- view switch ---------------- */
+function show(view){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('show'));
+  document.getElementById('view-'+view).classList.add('show');
+  document.querySelectorAll('.gnb-menu button').forEach(b=>b.classList.toggle('active',b.dataset.nav===view));
+  if(view==='mypage')renderMy();
+  if(view==='faq')renderFaq();
+  if(view!=='detail')window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---------------- auth ---------------- */
+function openAuth(mode){switchAuth(mode);document.getElementById('authModal').classList.add('show');}
+function closeAuth(){document.getElementById('authModal').classList.remove('show');}
+function switchAuth(mode){
+  state.authMode=mode;
+  document.getElementById('tab-login').classList.toggle('active',mode==='login');
+  document.getElementById('tab-signup').classList.toggle('active',mode==='signup');
+  document.querySelectorAll('.signup-only').forEach(e=>e.style.display=mode==='signup'?'block':'none');
+  document.getElementById('authTitle').textContent=mode==='signup'?'회원가입':'로그인';
+  document.getElementById('authDesc').textContent=mode==='signup'?'정보를 입력하고 강의를 시작하세요.':'애매모홈 계정으로 강의를 수강하세요.';
+  document.getElementById('authSubmit').textContent=mode==='signup'?'가입하고 시작하기':'로그인';
+}
+function submitAuth(){
+  const email=document.getElementById('f-email').value.trim(),name=document.getElementById('f-name').value.trim();
+  if(!email){toast('이메일을 입력해 주세요');return;}
+  if(state.authMode==='signup'&&!name){toast('이름을 입력해 주세요');return;}
+  state.user={name:name||email.split('@')[0],email};
+  document.getElementById('loginLink').style.display='none';
+  document.getElementById('signupBtn').style.display='none';
+  document.getElementById('userChip').style.display='flex';
+  document.getElementById('userName').textContent=state.user.name;
+  closeAuth();toast((state.authMode==='signup'?'회원가입':'로그인')+' 완료');
+  if(state.pending){const id=state.pending;state.pending=null;openPay(id);}
+}
+function logout(){
+  state.user=null;state.purchased.clear();state.cart.clear();updateCart();
+  document.getElementById('loginLink').style.display='inline-block';
+  document.getElementById('signupBtn').style.display='inline-block';
+  document.getElementById('userChip').style.display='none';
+  refreshOwned();renderMy();toast('로그아웃되었습니다');show('list');
+}
+
+/* ---------------- cart / purchase ---------------- */
+function addCart(id){if(state.cart.has(id)){toast('이미 장바구니에 있습니다');return;}state.cart.add(id);updateCart();toast('장바구니에 담았습니다');}
+function updateCart(){const n=state.cart.size,el=document.getElementById('cartCount');el.textContent=n;el.style.display=n?'flex':'none';}
+function startPurchase(id){if(!state.user){state.pending=id;openAuth('login');toast('결제를 위해 먼저 로그인해 주세요');return;}openPay(id);}
+function openPay(id){
+  const c=courses.find(x=>x.id===id),d=discRate(c);state.payMethod='card';
+  document.getElementById('payTitle').textContent='결제하기';
+  document.getElementById('payBody').innerHTML=`
+    <div class="pay-sum">
+      <div class="row"><span>강의명</span><b>${c.title}</b></div>
+      ${d?`<div class="row"><span>정가</span><span style="text-decoration:line-through;color:var(--ink-mute)">${won(c.orig)}</span></div><div class="row"><span>할인</span><span style="color:var(--red)">-${won(c.orig-c.price)} (${d}%)</span></div>`:''}
+      <div class="row tot"><span>결제 금액</span><span class="p">${won(c.price)}</span></div>
+    </div>
+    <div style="font-weight:800;font-size:13px;margin-bottom:8px">결제 수단</div>
+    <div class="pay-methods" id="payMethods">
+      <button class="active" data-m="card" onclick="pickMethod('card')">신용카드</button>
+      <button data-m="bank" onclick="pickMethod('bank')">계좌이체</button>
+      <button data-m="kakao" onclick="pickMethod('kakao')">카카오페이</button>
+    </div>
+    <button class="btn-red" onclick="confirmPay('${id}')">${won(c.price)} 결제하기</button>`;
+  document.getElementById('payModal').classList.add('show');
+}
+function pickMethod(m){state.payMethod=m;document.querySelectorAll('#payMethods button').forEach(b=>b.classList.toggle('active',b.dataset.m===m));}
+function confirmPay(id){
+  const c=courses.find(x=>x.id===id);state.purchased.add(id);state.cart.delete(id);updateCart();
+  document.getElementById('payTitle').textContent='결제 완료';
+  document.getElementById('payBody').innerHTML=`<div class="pay-done"><div class="check">✓</div><h3>결제가 완료되었습니다</h3><p>"${c.title}" 수강 권한이 자동으로 부여되었습니다.<br>내 학습에서 자료와 단톡방 링크를 확인하세요.</p><button class="btn-red" style="width:100%" onclick="goMy()">내 학습으로 가기</button></div>`;
+  refreshOwned();
+}
+function goMy(){closePay();show('mypage');}
+function closePay(){document.getElementById('payModal').classList.remove('show');}
+
+function refreshOwned(){
+  courses.forEach(c=>{
+    const owned=state.purchased.has(c.id);
+    document.querySelectorAll(`[data-own="${c.id}"]`).forEach(e=>e.style.display=owned?'block':'none');
+    const act=document.querySelector(`[data-actions="${c.id}"]`),note=document.querySelector(`[data-owned="${c.id}"]`);
+    if(act)act.style.display=owned?'none':'flex';
+    if(note)note.style.display=owned?'block':'none';
+  });
+  if(activeDetail&&document.getElementById('view-detail').classList.contains('show'))openDetail(activeDetail);
+}
+
+/* ---------------- misc ---------------- */
+let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200);}
+function dl(name){toast('"'+name+'" 다운로드를 시작합니다 (예시)');}
+document.querySelectorAll('.modal-bg').forEach(bg=>bg.addEventListener('click',e=>{if(e.target===bg)bg.classList.remove('show');}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-bg.show').forEach(m=>m.classList.remove('show'));});
+
+renderGrid();
+</script>
+</body>
+</html>
